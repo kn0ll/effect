@@ -1778,6 +1778,33 @@ export class ResponseCustomToolCallInputDoneEvent extends Schema.Class<ResponseC
 }) {}
 
 /**
+ * Represents error details returned in a streaming error event.
+ *
+ * @since 1.0.0
+ * @category Schemas
+ */
+export class ResponseError extends Schema.Class<ResponseError>(
+  "@effect/ai-openai/ResponseError"
+)({
+  /**
+   * The error type.
+   */
+  type: Schema.String,
+  /**
+   * The error code.
+   */
+  code: Schema.optional(Schema.NullOr(Schema.String)),
+  /**
+   * The error message.
+   */
+  message: Schema.String,
+  /**
+   * The error parameter.
+   */
+  param: Schema.optional(Schema.NullOr(Schema.String))
+}) {}
+
+/**
  * Emitted when an error occurs.
  *
  * @since 1.0.0
@@ -1795,17 +1822,9 @@ export class ResponseErrorEvent extends Schema.Class<ResponseErrorEvent>(
    */
   sequence_number: Schema.Int,
   /**
-   * The error code.
+   * The error details.
    */
-  code: Schema.optional(Schema.NullOr(Schema.String)),
-  /**
-   * The error message.
-   */
-  message: Schema.String,
-  /**
-   * The error parameter.
-   */
-  param: Schema.optional(Schema.NullOr(Schema.String))
+  error: ResponseError
 }) {}
 
 /**
@@ -1863,6 +1882,7 @@ export const ResponseStreamEvent: Schema.Union<[
   typeof ResponseCodeInterpreterCallCodeDoneEvent,
   typeof ResponseCustomToolCallInputDeltaEvent,
   typeof ResponseCustomToolCallInputDoneEvent,
+  typeof ResponseError,
   typeof ResponseErrorEvent
 ]> = Schema.Union(
   ResponseCreatedEvent,
